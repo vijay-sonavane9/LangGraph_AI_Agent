@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangGraph Agent UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Chatbot Agents</h1>
+        <p>Create and Interact with the AI Agents!</p>
+
+        <div class="form-group">
+            <label for="system-prompt">Define your AI Agent:</label>
+            <textarea id="system-prompt" rows="3"
+                placeholder="Type your system prompt here... e.g., Act as a friendly assistant."></textarea>
+        </div>
+
+        <div class="form-group row">
+            <div class="column">
+                <label>Select Provider:</label>
+                <select id="provider" onchange="updateModels()">
+                    <option value="Groq">Groq (Primary)</option>
+                    <option value="OpenAI">OpenAI</option>
+                </select>
+            </div>
+
+            <div class="column">
+                <label>Select Model:</label>
+                <select id="model-name">
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="allow-search">
+            <label for="allow-search">Allow Web Search (Tavily)</label>
+        </div>
+
+        <div class="form-group">
+            <label for="user-query">Enter your query:</label>
+            <textarea id="user-query" rows="5" placeholder="Ask Anything!"></textarea>
+        </div>
+
+        <button id="ask-btn" onclick="askAgent()">Ask Agent!</button>
+
+        <div id="response-container" class="hidden">
+            <h3>Agent Response</h3>
+            <div id="response-box"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
